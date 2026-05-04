@@ -2,6 +2,8 @@
 
 A small **Electron** desktop app for editing **Markdown** with syntax highlighting, a rendered preview, and an optional split view. Built with **TypeScript**.
 
+![Screenshot](screenshot.png)
+
 ## Requirements
 
 - [Node.js](https://nodejs.org/) 20 or newer (LTS recommended)
