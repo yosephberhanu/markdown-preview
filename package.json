@@ -1,0 +1,42 @@
+{
+  "name": "Markdown_Preview",
+  "version": "1.0.0",
+  "main": "dist/main.js",
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json && node scripts/bundle-renderer.mjs && node scripts/copy-public.mjs",
+    "start": "npm run build && electron .",
+    "dev": "npm run start",
+    "typecheck": "tsc --noEmit",
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "dist": "npm run build && electron-builder"
+  },
+  "keywords": [],
+  "author": "Yoseph Berhanu <contact@yoseph.et>",
+  "license": "MIT",
+  "description": "Markdown Preview — A simple markdown previewer Electron app with TypeScript",
+  "dependencies": {
+    "codemirror": "^5.65.19",
+    "dompurify": "^3.2.5",
+    "marked": "^15.0.8"
+  },
+  "devDependencies": {
+    "@types/codemirror": "^5.60.15",
+    "@types/node": "^22.15.21",
+    "electron": "^41.5.0",
+    "esbuild": "^0.25.4",
+    "typescript": "^5.8.3",
+    "electron-builder": "^26.2.0"
+  },
+  "build": {
+    "appId": "et.yoseph.markdown-preview",
+    "productName": "Markdown Preview",
+    "icon": "build/icon.png",
+    "directories": {
+      "output": "release"
+    },
+    "files": ["dist/**/*", "package.json"],
+    "mac": {
+      "target": "dmg"
+    }
+  }
+}

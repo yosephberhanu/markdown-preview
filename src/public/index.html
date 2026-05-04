@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Markdown Preview</title>
+    <link rel="stylesheet" href="./assets/css/style.css" />
+    <link rel="stylesheet" href="./assets/vendor/codemirror.css" />
+    <link rel="stylesheet" href="./assets/vendor/codemirror-eclipse.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="app-header">
+        <h1 class="app-title">Markdown Preview</h1>
+        <div
+          class="view-switch"
+          role="radiogroup"
+          aria-label="Document layout"
+        >
+          <button
+            type="button"
+            class="view-switch__btn"
+            role="radio"
+            id="view-btn-source"
+            data-layout="source"
+            aria-checked="true"
+            tabindex="0"
+          >
+            <span class="view-switch__icon" aria-hidden="true">⟨/⟩</span>
+            <span class="view-switch__label">Source</span>
+          </button>
+          <button
+            type="button"
+            class="view-switch__btn"
+            role="radio"
+            id="view-btn-split"
+            data-layout="split"
+            aria-checked="false"
+            tabindex="-1"
+          >
+            <span class="view-switch__icon" aria-hidden="true">▥</span>
+            <span class="view-switch__label">Split</span>
+          </button>
+          <button
+            type="button"
+            class="view-switch__btn"
+            role="radio"
+            id="view-btn-preview"
+            data-layout="preview"
+            aria-checked="false"
+            tabindex="-1"
+          >
+            <span class="view-switch__icon" aria-hidden="true">◉</span>
+            <span class="view-switch__label">Preview</span>
+          </button>
+        </div>
+      </header>
+
+      <main class="app-main">
+        <div
+          class="workspace"
+          id="workspace"
+          data-layout="source"
+          style="--split-editor: 50%"
+        >
+          <div
+            class="workspace-pane workspace-pane--editor"
+            id="pane-editor"
+            role="region"
+            aria-label="Markdown source"
+          >
+            <label class="visually-hidden" for="editor">Markdown source</label>
+            <textarea id="editor" spellcheck="false" rows="20"></textarea>
+          </div>
+
+          <div
+            class="workspace-splitter"
+            id="workspace-splitter"
+            role="separator"
+            aria-orientation="vertical"
+            aria-valuemin="20"
+            aria-valuemax="80"
+            aria-valuenow="50"
+            aria-label="Resize editor and preview"
+            tabindex="0"
+          ></div>
+
+          <div
+            class="workspace-pane workspace-pane--preview"
+            id="pane-preview"
+            role="region"
+            aria-label="Rendered preview"
+          >
+            <article id="preview" class="preview-content"></article>
+          </div>
+        </div>
+      </main>
+    </div>
+
+    <script src="../app/renderer.js"></script>
+  </body>
+</html>
